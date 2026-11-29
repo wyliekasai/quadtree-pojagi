@@ -3,6 +3,31 @@ html, body {
   padding: 0;
 }
 
+#inputs {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-bottom: 5vh;
+  gap: 2vw;
+  height: 5vh;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: row;
+  gap: 1vw;
+  align-items: center;
+}
+
+input[type="number"] {
+  height: 16px;
+}
+
+button {
+  height: 3vh;
+}
+
+
 canvas {
   display: block;
 }
