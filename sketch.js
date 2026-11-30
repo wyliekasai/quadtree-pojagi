@@ -3,6 +3,7 @@ let PANEL_HEIGHT = 360;
 let MIN_WIDTH = 30;
 let MIN_HEIGHT = 25;
 let NUM_POINTS = 8;
+let DIVISIONS = 8;
 
 let arrPoints = [];
 let quadStart;
@@ -11,6 +12,9 @@ let accentList = ["#ffdd9e", "#bde2ff", "#c2dca7"];
 let backgroundList = ["#fffeeb", "#f8f7e2", "#f2f1cf"];
 // More contrast
 // let backgroundList = ['#000000', '#555555', '#FFFFFF'];
+
+let measurements = false;
+let saveString;
 
 class qPoint {
   constructor(x, y) {
@@ -106,6 +110,16 @@ class Quad {
     fill(this.color);
     rect(this.x, this.y, this.width, this.height);
 
+    if (measurements) {
+      print("putting a measurement");
+      fill("#303030");
+      textFont("Arial", 12);
+      textAlign(CENTER, TOP);
+      text(str(this.width), this.x + this.width / 2, this.y); // width
+      textAlign(LEFT, TOP);
+      text(str(this.height), this.x, this.y + this.height / 2); // height
+    }
+
     if (!this.hasChildren) {
       return;
     } else {
@@ -152,7 +166,10 @@ function generateQuadtree() {
 function draw() {
   background(255);
 
-  generateAll();
+  if (!measurements) {
+    generateAll();
+  }
+
   drawPoints();
   drawQuads();
 }
@@ -185,23 +202,24 @@ function newComposition() {
 
   PANEL_WIDTH = widthIpt.value();
   PANEL_HEIGHT = heightIpt.value();
-  let divisions = divisionsIpt.value();
-  MIN_WIDTH = PANEL_WIDTH / divisions;
-  MIN_HEIGHT = PANEL_HEIGHT / divisions;
+  DIVISIONS = divisionsIpt.value();
+  MIN_WIDTH = PANEL_WIDTH / DIVISIONS;
+  MIN_HEIGHT = PANEL_HEIGHT / DIVISIONS;
   print(MIN_WIDTH, MIN_HEIGHT);
   NUM_POINTS = complexityIpt.value();
 
   print("Generating a new composition!");
+  measurements = false;
   redraw();
 }
 
 function saveComposition() {
   print("Saving the composition!");
-  saveCanvas(`curtain-${str(Date.now())}.png`);
-}
+  saveString = `quadpojagi-w${PANEL_WIDTH}h${PANEL_HEIGHT}d${DIVISIONS}c${NUM_POINTS}-${str(Date.now())}`;
+  saveCanvas(saveString + ".png");
 
-function keyPressed() {
-  if (key === "s") {
-    saveCanvas(`curtain-${str(Date.now())}.png`);
-  }
+  print("Saving the composition with measurements!");
+  measurements = true;
+  redraw();
+  saveCanvas(saveString + "-measurements.png");
 }

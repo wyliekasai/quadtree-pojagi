@@ -2,6 +2,37 @@
 <html lang="en">
   <head>
     <script src="p5.min.js"></script>
+    <script>
+      (function (d) {
+        var config = {
+            kitId: "yzs5hct",
+            scriptTimeout: 3000,
+            async: true,
+          },
+          h = d.documentElement,
+          t = setTimeout(function () {
+            h.className =
+              h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive";
+          }, config.scriptTimeout),
+          tk = d.createElement("script"),
+          f = false,
+          s = d.getElementsByTagName("script")[0],
+          a;
+        h.className += " wf-loading";
+        tk.src = "https://use.typekit.net/" + config.kitId + ".js";
+        tk.async = true;
+        tk.onload = tk.onreadystatechange = function () {
+          a = this.readyState;
+          if (f || (a && a != "complete" && a != "loaded")) return;
+          f = true;
+          clearTimeout(t);
+          try {
+            Typekit.load(config);
+          } catch (e) {}
+        };
+        s.parentNode.insertBefore(tk, s);
+      })(document);
+    </script>
     <link rel="stylesheet" type="text/css" href="style.css" />
     <meta charset="utf-8" />
   </head>
@@ -17,28 +48,11 @@
         new one each time. When you are satisfied with a generation, click
         "Save" and two images will be saved. One will simply be the design as
         shown below, and the second will have measurements (in centimeters) for
-        the size of each piece.
+        the size of each piece. Be sure to allow this page to download multiple
+        files for full functionality.
       </p>
       <p>
-        A note on the coloring: this sketch operates on the assumption that
-        there is one general background color and three accent colors. The
-        background color in this generator has 3 varying shades of beige. The
-        purpose of this is to provide the maker with an opportunity to combine
-        adjacent piece of the same color, if they would like to have uniquely
-        sized pieces. If doing this, I recommend keeping combined shapes as
-        quadrilaterals to avoid complicated sewing. It is likely that you will
-        not want to combine all like-colored pieces into one, so feel free to
-        use your discretion; this is simply to add an opportunity for more
-        intrigue. The same type of combination can also be done with the accent
-        colors, if like-colored pieces end up beside each other.
-      </p>
-      <p>
-        A note on cutting fabric: Make sure to add your desired seam-allowance
-        to each measurement as printed in the diagram. I leave this out of the
-        image saved in case you decide to combine any pieces (as noted in the
-        last paragraph). In the case that you do combine pieces, add their
-        measurements together then add the seam allowance only once on top of
-        that sum.
+        <a href="/notes.html">Notes on coloring and cutting fabric &rarr;</a>
       </p>
       <div id="inputs">
         <div class="input-group">

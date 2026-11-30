@@ -1,6 +1,10 @@
 html, body {
   margin: 0;
   padding: 0;
+  font-family: "yoon-giraffegothic", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  background-color: rgb(253, 252, 247);
 }
 
 main {
@@ -26,6 +30,7 @@ main {
 input[type="number"] {
   height: 16px;
   width: 48px;
+  font: inherit;
 }
 
 /* Chrome, Safari, Edge, Opera */
@@ -42,6 +47,7 @@ input[type=number] {
 
 button {
   height: 3vh;
+  font: inherit;
 }
 
 canvas {
