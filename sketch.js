@@ -7,11 +7,10 @@ let NUM_POINTS = 8;
 let arrPoints = [];
 let quadStart;
 
-let accentList = ['#ffdd9e', '#bde2ff', '#c2dca7'];
-let backgroundList = ['#fffeeb', '#f8f7e2',  '#f2f1cf'];
+let accentList = ["#ffdd9e", "#bde2ff", "#c2dca7"];
+let backgroundList = ["#fffeeb", "#f8f7e2", "#f2f1cf"];
 // More contrast
 // let backgroundList = ['#000000', '#555555', '#FFFFFF'];
-
 
 class qPoint {
   constructor(x, y) {
@@ -41,52 +40,72 @@ class Quad {
     }
   }
 
-  growLeaves(qPoint) {
+  growLeaves(qqPoint) {
     // Null check
-    if (qPoint === null) {
+    if (qqPoint === null) {
       return;
     }
 
     // Box is already too small
-    if (this.width / 2 <= MIN_WIDTH ||
-        this.height / 2 <= MIN_HEIGHT) {
+    if (this.width / 2 < MIN_WIDTH || this.height / 2 < MIN_HEIGHT) {
       return;
     }
 
-    let midX = ceil(this.x + (this.width/2));
-    let midY = ceil(this.y + (this.height/2));
+    let midX = ceil(this.x + this.width / 2);
+    let midY = ceil(this.y + this.height / 2);
 
     if (!this.hasChildren) {
       // Generate children
       this.topLeftTree = new Quad(this.x, this.y, midX - this.x, midY - this.y);
-      this.topRightTree = new Quad(midX, this.y, this.x + this.width - midX, midY - this.y);
-      this.botLeftTree = new Quad(this.x, midY, midX - this.x, this.y + this.height - midY,);
-      this.botRightTree = new Quad(midX, midY, this.x + this.width - midX, this.y + this.height - midY);
-  
+      this.topRightTree = new Quad(
+        midX,
+        this.y,
+        this.x + this.width - midX,
+        midY - this.y,
+      );
+      this.botLeftTree = new Quad(
+        this.x,
+        midY,
+        midX - this.x,
+        this.y + this.height - midY,
+      );
+      this.botRightTree = new Quad(
+        midX,
+        midY,
+        this.x + this.width - midX,
+        this.y + this.height - midY,
+      );
+
       this.hasChildren = true;
     }
-    
+
     // Only split the correct child further
-    if (qPoint.y <= midY) {  // Implies top half
-      if (qPoint.x <= midX) {  // Implies topLeft
-        this.topLeftTree.growLeaves(qPoint);
-      } else { // Implies topRight
-        this.topRightTree.growLeaves(qPoint);
-      } 
-    } else { // Implies bottom half
-      if (qPoint.x <= midX) {  // Implies botLet
-        this.botLeftTree.growLeaves(qPoint);
-      } else {  // Implies botRight
-        this.botRightTree.growLeaves(qPoint);
+    if (qqPoint.y <= midY) {
+      // Implies top half
+      if (qqPoint.x <= midX) {
+        // Implies topLeft
+        this.topLeftTree.growLeaves(qqPoint);
+      } else {
+        // Implies topRight
+        this.topRightTree.growLeaves(qqPoint);
+      }
+    } else {
+      // Implies bottom half
+      if (qqPoint.x <= midX) {
+        // Implies botLet
+        this.botLeftTree.growLeaves(qqPoint);
+      } else {
+        // Implies botRight
+        this.botRightTree.growLeaves(qqPoint);
       }
     }
   }
 
   drawQuads() {
-    stroke('#ececda',)
+    stroke("#ececda");
     fill(this.color);
     rect(this.x, this.y, this.width, this.height);
-    
+
     if (!this.hasChildren) {
       return;
     } else {
@@ -100,6 +119,15 @@ class Quad {
 
 function setup() {
   createCanvas(PANEL_WIDTH, PANEL_HEIGHT);
+  noLoop();
+
+  connectHTML();
+}
+
+function generateAll() {
+  resizeCanvas(PANEL_WIDTH, PANEL_HEIGHT);
+  arrPoints = [];
+  quadStart = null;
 
   generatePoints();
   quadStart = new Quad(0, 0, width, height);
@@ -116,18 +144,17 @@ function generatePoints() {
 }
 
 function generateQuadtree() {
-  for (qPoint of arrPoints) {
-    quadStart.growLeaves(qPoint);
+  for (qqPoint of arrPoints) {
+    quadStart.growLeaves(qqPoint);
   }
 }
 
 function draw() {
   background(255);
-  
+
+  generateAll();
   drawPoints();
   drawQuads();
-  
-  noLoop();
 }
 
 function drawPoints() {
@@ -142,8 +169,39 @@ function drawQuads() {
   quadStart.drawQuads();
 }
 
+function connectHTML() {
+  let generateBtn = select("#generate");
+  generateBtn.mousePressed(newComposition);
+
+  let saveBtn = select("#save");
+  saveBtn.mousePressed(saveComposition);
+}
+
+function newComposition() {
+  let widthIpt = select("#width");
+  let heightIpt = select("#height");
+  let divisionsIpt = select("#divisions");
+  let complexityIpt = select("#complexity");
+
+  PANEL_WIDTH = widthIpt.value();
+  PANEL_HEIGHT = heightIpt.value();
+  let divisions = divisionsIpt.value();
+  MIN_WIDTH = PANEL_WIDTH / divisions;
+  MIN_HEIGHT = PANEL_HEIGHT / divisions;
+  print(MIN_WIDTH, MIN_HEIGHT);
+  NUM_POINTS = complexityIpt.value();
+
+  print("Generating a new composition!");
+  redraw();
+}
+
+function saveComposition() {
+  print("Saving the composition!");
+  saveCanvas(`curtain-${str(Date.now())}.png`);
+}
+
 function keyPressed() {
-  if (key === 's') {
+  if (key === "s") {
     saveCanvas(`curtain-${str(Date.now())}.png`);
   }
 }

@@ -8,22 +8,54 @@
   <body>
     <main>
       <h1>Quadtree Pojagi Generator</h1>
+      <p>
+        This generator allows you to make designs for making jogakbo (조각보)
+        style pojagi (보자기) fabrics. Simply set your parameters: height and
+        width (best done in centimeters), divisions (the smallest a unit can
+        be), and complexity (the control of randomness for divisions). Keep
+        pressing "Generate" until the composition is desirable, it will make a
+        new one each time. When you are satisfied with a generation, click
+        "Save" and two images will be saved. One will simply be the design as
+        shown below, and the second will have measurements (in centimeters) for
+        the size of each piece.
+      </p>
+      <p>
+        A note on the coloring: this sketch operates on the assumption that
+        there is one general background color and three accent colors. The
+        background color in this generator has 3 varying shades of beige. The
+        purpose of this is to provide the maker with an opportunity to combine
+        adjacent piece of the same color, if they would like to have uniquely
+        sized pieces. If doing this, I recommend keeping combined shapes as
+        quadrilaterals to avoid complicated sewing. It is likely that you will
+        not want to combine all like-colored pieces into one, so feel free to
+        use your discretion; this is simply to add an opportunity for more
+        intrigue. The same type of combination can also be done with the accent
+        colors, if like-colored pieces end up beside each other.
+      </p>
+      <p>
+        A note on cutting fabric: Make sure to add your desired seam-allowance
+        to each measurement as printed in the diagram. I leave this out of the
+        image saved in case you decide to combine any pieces (as noted in the
+        last paragraph). In the case that you do combine pieces, add their
+        measurements together then add the seam allowance only once on top of
+        that sum.
+      </p>
       <div id="inputs">
         <div class="input-group">
           <p>Width</p>
-          <input type="number" id="width" name="width" />
+          <input type="number" id="width" name="width" value="360" />
         </div>
         <div class="input-group">
           <p>Height</p>
-          <input type="number" id="height" name="height" />
+          <input type="number" id="height" name="height" value="360" />
         </div>
         <div class="input-group">
-          <p>Divisions</p>
-          <input type="number" id="divisions" name="divisions" />
+          <p>Divisions (Powers of 2)</p>
+          <input type="number" id="divisions" name="divisions" value="8" />
         </div>
         <div class="input-group">
           <p>Complexity</p>
-          <input type="number" id="complexity" name="complexity" />
+          <input type="number" id="complexity" name="complexity" value="8" />
         </div>
         <button type="button" id="generate" name="generate">Generate</button>
         <button type="button" id="save" name="save">Save</button>
